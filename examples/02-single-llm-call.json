@@ -1,0 +1,22 @@
+{
+  "id": "11111111-1111-4111-8111-111111111112",
+  "tenant_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "name": "Single LLM call",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "22222222-2222-4222-8222-222222222201",
+      "type": "openai/gpt-5",
+      "label": "Draft greeting",
+      "position": { "x": 0, "y": 0 },
+      "workspaces": {
+        "prompt": {
+          "kind": "static",
+          "value": "Say hello in five different languages."
+        }
+      },
+      "enabled_optional_slots": []
+    }
+  ],
+  "subgraphs": {}
+}

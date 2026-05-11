@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "conjureflow": {
+      "type": "http",
+      "url": "https://api.conjureflow.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <your-tenant-api-key>"
+      }
+    }
+  }
+}

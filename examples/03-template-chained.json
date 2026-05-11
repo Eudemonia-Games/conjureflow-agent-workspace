@@ -1,0 +1,35 @@
+{
+  "id": "11111111-1111-4111-8111-111111111113",
+  "tenant_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "name": "Template chained",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "22222222-2222-4222-8222-222222223301",
+      "type": "compute.template-string",
+      "label": "Topic template",
+      "position": { "x": 0, "y": 0 },
+      "workspaces": {
+        "template": {
+          "kind": "static",
+          "value": "Write a three-sentence summary of bioluminescent forests."
+        }
+      },
+      "enabled_optional_slots": []
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222223302",
+      "type": "openai/gpt-5",
+      "label": "Summarizer",
+      "position": { "x": 320, "y": 0 },
+      "workspaces": {
+        "prompt": {
+          "kind": "template",
+          "template": "{{ nodes.22222222-2222-4222-8222-222222223301.outputs.text }}"
+        }
+      },
+      "enabled_optional_slots": []
+    }
+  ],
+  "subgraphs": {}
+}

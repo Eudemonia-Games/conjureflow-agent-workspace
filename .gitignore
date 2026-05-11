@@ -1,0 +1,28 @@
+# Dependencies and package managers
+node_modules/
+.pnpm-store/
+
+# Runtime artifacts
+dist/
+build/
+coverage/
+.cache/
+.turbo/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Agent local state
+.codex/
+.claude/settings.local.json
+*.log

@@ -1,0 +1,30 @@
+{
+  "id": "11111111-1111-4111-8111-111111111115",
+  "tenant_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "name": "Conditional routing",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "22222222-2222-4222-8222-222222225501",
+      "type": "control.router",
+      "label": "Decision router",
+      "position": { "x": 0, "y": 0 },
+      "workspaces": {
+        "selector": {
+          "kind": "static",
+          "value": "approve"
+        },
+        "branches": {
+          "kind": "static",
+          "value": ["approve", "reject"]
+        },
+        "strict": {
+          "kind": "static",
+          "value": "false"
+        }
+      },
+      "enabled_optional_slots": ["strict"]
+    }
+  ],
+  "subgraphs": {}
+}
