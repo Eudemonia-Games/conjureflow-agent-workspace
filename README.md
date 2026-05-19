@@ -64,6 +64,28 @@ The Conjureflow API endpoint is live. The public marketing site and tenant dashb
 
 https://github.com/Eudemonia-Games/conjureflow
 
+## Local Secret Scanning
+
+This template ships with a husky-managed pre-commit hook that runs [gitleaks](https://github.com/gitleaks/gitleaks) against your staged changes before each commit. The Conjureflow MCP server uses tenant API keys; this hook helps prevent accidentally committing one.
+
+To enable on your clone:
+
+```bash
+npm install
+```
+
+That installs husky as a devDependency and the `prepare` script auto-registers the hook.
+
+You also need gitleaks installed separately (it's a Go binary, not npm):
+
+- macOS: `brew install gitleaks`
+- Windows: `winget install gitleaks` or [download from releases](https://github.com/gitleaks/gitleaks/releases)
+- Linux: see [installation docs](https://github.com/gitleaks/gitleaks#installing)
+
+The hook runs `gitleaks protect --staged` on every commit and rejects the commit if any known secret pattern is found. To bypass for an intentional commit (e.g. a sanitized example secret in test fixtures), use `git commit --no-verify`.
+
+This repo also has GitHub server-side secret-scanning + push protection enabled, so any push containing a known secret pattern is rejected at the remote even if a local hook is bypassed. Forks and template-uses do NOT inherit these settings automatically — enable them in your repo's Security settings.
+
 ## Support
 
 Use GitHub Issues in your generated workspace for local workspace problems. For Conjureflow service issues, follow the support channel provided during tenant onboarding.
